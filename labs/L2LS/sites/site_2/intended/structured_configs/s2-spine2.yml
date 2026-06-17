@@ -3,6 +3,12 @@ aaa_authorization:
     default: local
 aaa_root:
   disabled: true
+banners:
+  motd: 'You shall not pass. Unless you are authorized. Then you shall pass.
+
+    EOF
+
+    '
 config_end: true
 daemon_terminattr:
   cvaddrs:
@@ -124,6 +130,15 @@ local_users:
   sha512_password: $6$4948a6997e4380de$wFNyFQ30V0C4Him4.xEYcVm36uO5zFUJkQ2WgLHARnsZvmrpA0QVVjZjvyPQ5f/vMFBbBp7hMB1ol2boxVc880
   ssh_key: ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDC9LW+AvZjF+76GsiIoWV9P22DPNSsdv17LSimAqhKi9xnPAJODk0WV0KPYuXn6u+1L56OX914OYnLCkrpEfDhaLOh0Xo385X1Hf+04aVJW4k9OveA1R4gPwAFAkbjieECxeB8BinNZ9+XABloOYBPSGgGxHKgtmzmQGpVRK7+J01/V/5nqJXCPIneOZNNH4aaOmEA1wFcjZPRhBUcG1CEsoDl6aZ3dItmIHEXBJ64CGeeXP0lX0xr/5a/C5N4mD+t201XFe0JbT6rI5tw3o34UHiP6NwK1MveBINZ0f683k5guPvQirg16bmfzhEs34mHNpNNSDcVtZhjCI1LiwoZ
     arista@avd-workshop-brisbane-16-dec73129-eos
+logging:
+  vrfs:
+  - name: default
+    source_interface: Management0
+    hosts:
+    - name: 10.200.0.108
+      protocol: udp
+    - name: 10.200.1.108
+      protocol: udp
 loopback_interfaces:
 - name: Loopback0
   description: ROUTER_ID
